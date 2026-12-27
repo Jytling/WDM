@@ -1,0 +1,397 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage[margin=2cm]{geometry}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    pdfpagemode=FullScreen,
+    }
+
+\begin{document}
+\noindent
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|}
+\hline
+\multicolumn{3}{|c|}{\textbf{Akademia Górniczo-Hutnicza im. Stanisława Staszica w Krakowie}} \\
+\multicolumn{3}{|c|}{Wydział Elektrotechniki, Automatyki, Informatyki i Inżynierii Biomedycznej} \\
+\hline
+\multicolumn{3}{|c|}{\textbf{Przedmiot:} Wizualizacja Danych Medycznych} \\
+\hline
+\multicolumn{2}{|l|}{\textbf{Temat:} Wizualizacja tętnic płucnych i hemodynamiki} & \textbf{Grupa:} Gr. 1 \\
+\hline
+\textbf{Wykonujący:} & \textbf{Nr albumu:} & \multirow{2}{*}{\textbf{Prowadzący:} dr inż. Mirosław Socha} \\
+\cline{1-2}
+Maksymilian Chaplia & $429693$ & \\
+\cline{1-3}
+\textbf{Data Oddania:} & \textbf{Data Sprawdzenia: } & \textbf{Ocena: } \\
+\today & & \\ %Tutaj możesz wpisać datę sprawdzenia i ocenę
+\cline{1-3}
+\multicolumn{3}{|l|}{\textbf{Osoba sprawdzająca:}} \\
+\hline
+\end{tabularx}
+
+\vspace{1cm}
+
+\section{Wstępna informacja}
+\subsection{Wizualizacja danych medycznych}
+Wizualizacja danych to proces przekształcania danych z formy abstrakcyjnej (wartości liczbowe itp.) do formy wizualnej (wykresy, diagramy, obrazy itp.), co pozwala na łatwiejsze odczytanie informacji zawartych w zbiorze danych.
+
+W kontekście medycyny wizualizacja odgrywa kluczową rolę w diagnozowaniu i monitorowaniu pacjentów. Na przykład wizualizacja danych medycznych pozwala korzystać z obrazów medycznych pochodzących z różnych źródeł, takich jak tomografia komputerowa (CT), rezonans magnetyczny (MRI) czy ultrasonografia (USG). Dzięki temu umożliwia lekarzom i specjalistom medycznym lepsze zrozumienie stanu zdrowia pacjenta, identyfikację patologii oraz planowanie leczenia.
+
+\subsection{Informacja o zbiorze danych \textbf{VASCULAR MODEL REPOSITORY}}
+Zbiór danych \href{https://www.vascularmodel.com/dataset.html}{\textit{VASCULAR MODEL REPOSITORY}} jest udostępniany na warunkach własnej licencji badawczo-rozwojowej. Prawa autorskie zbioru danych \href{https://www.vascularmodel.com/dataset.html}{\textit{VASCULAR MODEL REPOSITORY}} przysługują \textit{Stanford University},
+\textit{the Regents of the University of California}, \textit{Open Source Medical
+Software Corporation} oraz innym współautorom (\textit{All Rights Reserved}).
+
+Licencja pozwala na bezpłatne wykorzystanie danych do celów badawczych i rozwojowych
+pod warunkiem zachowania noty o prawach autorskich (oraz pliku \href{https://www.vascularmodel.com/FAQs.html}{\texttt{README-COPYRIGHT}})
+przy wszelkim kopiowaniu lub dalszym przekazywaniu danych. Dane są dostarczane w stanie
+,,takim, jak są'' (\textit{AS IS}), bez jakiejkolwiek gwarancji oraz odpowiedzialności
+autorów za ich użycie.
+
+Zbiór danych \href{https://www.vascularmodel.com/dataset.html}{\textit{VASCULAR MODEL REPOSITORY}} zawiera informacje o ludzkich i zwierzęcych strukturach anatomicznych, w tym tętnic płucnych, a także aorty, tętnic mózgowych oraz tętnic wieńcowych. Udostępniono również wyniki symulacji hemodynamicznych. Dane te są udostępnione w formatach \texttt{.vti} (ang. \textit{VTK Image Data}), \texttt{.vtp} (ang. \textit{VTK PolyData}) oraz \texttt{.vtu} (ang. \textit{VTK Unstructured Grid}).
+
+Dla ułatwienia odbioru tekstu w dalszej części projektu będzie używane skrótowe określenie \textbf{VMR} dla zbioru danych \href{https://www.vascularmodel.com/dataset.html}{\textit{VASCULAR MODEL REPOSITORY}}.
+
+\newpage
+
+\section{Cel projektu}
+Celem projektu jest wizualizacja \textit{ludzkich} tętnic płucnych oraz hemodynamiki w oparciu o dane medyczne przedstawione w zbiorze danych \textbf{VMR}. Dane są pobrane w formacie \texttt{.vtu} dla dalszej wizualizacji hemodynamiki w oprogramowaniu \textit{ParaView}. Format \texttt{.vtu} pozwoli również na wizualizację struktury anatomicznej tętnic płucnych.
+
+Tętnice płucne są kluczowym elementem układu krążenia, odpowiedzialnym za transport krwi od serca do płuc, gdzie następuje wymiana gazowa. Zrozumienie ich struktury i funkcji jest istotne dla diagnozowania i leczenia chorób układu oddechowego oraz sercowo-naczyniowego.
+
+W projekcie zostaną przedstawione i porównane trzy modele \textit{ludzkich} tętnic płucnych
+z bazy \textbf{VMR}: zdrowe tętnice płucne (\texttt{0080\_H\_PULM\_H}),
+tętnice płucne z tętniczym nadciśnieniem płucnym (\texttt{0081\_H\_PULM\_PAH})
+oraz tętnice płucne z tetralogią Fallota (\texttt{0091\_H\_PULM\_TOF}).
+Wszystkie przypadki pochodzą z badań rezonansu magnetycznego (MR) i wykorzystują
+jednolity typ symulacji trójwymiarowej (\textit{3D Rigid Wall}), co umożliwia
+bezpośrednie porównanie wyników.
+
+Zestaw ten został wybrany ze względu na możliwość zestawienia normy anatomicznej
+z dwiema odmiennymi patologiami w obrębie tego samego układu naczyniowego.
+W szczególności celem analizy jest sprawdzenie, w jaki sposób zmiany kształtu
+i proporcji tętnic płucnych przekładają się na strukturę przepływu krwi
+(linie prądu, prędkość) oraz wybrane parametry hemodynamiczne w szczycie skurczu.
+
+\section{Charakterystyka wybranych modeli}
+
+Modele wspomniane wcześniej (zdrowe tętnice płucne (\texttt{0080\_H\_PULM\_H}),
+tętnice płucne z tętniczym nadciśnieniem płucnym (\texttt{0081\_H\_PULM\_PAH})
+oraz tętnice płucne z tetralogią Fallota (\texttt{0091\_H\_PULM\_TOF})) w dalszej części projektu będą określane jako \textbf{PULM\_H}, \textbf{PULM\_PAH} oraz \textbf{PULM\_TOF}, gdzie \textit{H} oznacza \textit{zdrowe}, \textit{PAH} oznacza \textit{tętnicze nadciśnienie płucne}, a \textit{TOF} oznacza \textit{tetralogię Fallota}.
+Dodatkowo, w \hyperlink{tabela1}{\textit{tabeli\,1}} przedstawiono informacje o płci, wieku oraz patologii pacjentów, z których pochodzą wybrane modele tętnic płucnych. Warto również zwrócić uwagę na liczbę komórek i węzłów w każdym modelu, co może mieć wpływ na dokładność symulacji hemodynamicznych.
+
+\noindent \\
+\begin{tabularx}{\textwidth}{|c|c|c|X|c|c|}
+\hline
+\textbf{Model} & \textbf{Płeć} & \textbf{Wiek} & \textbf{Patologia} & \multicolumn{2}{|c|}{\textbf{Liczba:}} \\
+\cline{5-6}
+ & & & & \textbf{Komórek} & \textbf{Węzłów} \\
+\hline
+\textbf{PULM\_H} & Mężczyzna & 35 lat & Brak & \textbf{1\,602\,830} & \textbf{328\,394} \\
+\hline
+\textbf{PULM\_PAH} & Kobieta & 15 lat & Tętnicze nadciśnienie płucne & \textbf{2\,052\,652} & \textbf{369\,486} \\
+\hline
+\textbf{PULM\_TOF} & Mężczyzna & 31 lat & Tetralogia Fallota & \textbf{1\,059\,949} & \textbf{211\,509} \\
+\hline
+\end{tabularx}
+\begin{center}
+\hypertarget{tabela1}{\textit{Tabela 1. Informacja dodatkowa o wybranych modelach tętnic płucnych}}
+\end{center}
+\noindent
+Celem tabeli jest zwięzłe przedstawienie dodatkowych informacji o wybranych modelach tętnic płucnych, w tym płci, wieku, patologii pacjentów oraz liczby komórek i węzłów w każdym modelu. Dane demograficzne i kliniczne (płeć, wiek, patologia; wszystkie przypadki pochodzą z obrazowania MR) są podane w metadanych bazy \textbf{VMR}, natomiast liczba komórek i węzłów dla każdego modelu została odczytana bezpośrednio w zakładce \textit{Information} oprogramowania \textit{ParaView}.
+
+\newpage
+
+\section{Wizualizacja i analiza wyników}
+
+Wszystkie wizualizacje zostały wykonane w oprogramowaniu \textit{ParaView 6.2.1} na podstawie pobranych plików wynikowych \texttt{.vtu} dla modeli \textbf{PULM\_H}, \textbf{PULM\_PAH} i \textbf{PULM\_TOF}. Aby ułatwić porównanie trzech przypadków oraz uniknąć przesłaniania rozgałęzień przez
+główny pień płucny, zachowano jednolitą orientację anatomiczną (widok przedni
+oraz tylny) oraz białe tło zapewniające dobrą czytelność. Dla wizualizacji hemodynamiki wybrano moment szczytu skurczu, w którym różnice w przepływie są najwyraźniej widoczne.
+
+\subsection{Porównanie geometrii 3D}
+Na \hyperref[geometria]{\textit{rysunku\,1}} zestawiono trójwymiarowe geometrie wybranych modeli tętnic płucnych przed nałożeniem danych przepływowych. 
+Już na poziomie samej anatomii widać wyraźne różnice:
+zdrowy model \textbf{PULM\_H} wyróżnia się gęstym i równomiernym drzewem
+gałęzi obwodowych, w \textbf{PULM\_PAH} zwraca uwagę silnie poszerzony
+główny pień płucny względem cieńszych, bardziej krętych rozgałęzień, natomiast
+model \textbf{PULM\_TOF} cechuje się mniej rozbudowaną strukturą gałęzi
+i masywniejszym odcinkiem centralnym.
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{PULM_H_rys1.png}
+        \caption{\textbf{PULM\_H} (zdrowe, przód)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{PULM_PAH_rys1.png}
+        \caption{\textbf{PULM\_PAH} (PAH, przód)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{PULM_TOF_rys1.png}
+        \caption{\textbf{PULM\_TOF} (TOF, przód)}
+    \end{subfigure}
+    \vspace{0.2cm}
+
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{PULM_H_rys1_yplus.png}
+        \caption{\textbf{PULM\_H} (zdrowe, tył)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{PULM_PAH_rys1_yplus.png}
+        \caption{\textbf{PULM\_PAH} (PAH, tył)}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{PULM_TOF_rys1_yplus.png}
+        \caption{\textbf{PULM\_TOF} (TOF, tył)}
+    \end{subfigure}
+
+    \caption{\textit{Porównanie geometrii 3D wybranych modeli tętnic płucnych w widoku przednim oraz tylnym.}} 
+    \label{geometria}
+\end{figure}
+
+\noindent
+Celem wizualizacji jest porównanie kształtu, proporcji głównego pnia płucnego do gałęzi oraz gęstości rozgałęzień między modelem zdrowym (\textbf{PULM\_H}), nadciśnieniem płucnym (\textbf{PULM\_PAH}) i tetralogią Fallota (\textbf{PULM\_TOF}). Zastosowano dwa uzupełniające się rzuty: widok przedni uwidacznia średnicę głównego pnia płucnego (szczególnie jego poszerzenie w \textbf{PULM\_PAH}), natomiast widok tylny odsłania główne rozwidlenie i początkowe odcinki gałęzi, które z przodu są częściowo przesłonięte przez pień. Modele wyrenderowano w trybie jednolitego koloru (\texttt{\#4A7C9B}) na białym tle. Każde zdjęcie zostało przycięte do granic naczynia, dlatego porównanie dotyczy proporcji anatomicznych i struktury rozgałęzień, a nie bezwzględnych wymiarów.
+
+\subsection{Linie prądu i rozkład prędkości}
+Na \hyperref[fig:velocity]{\textit{rysunku\,2}} przedstawiono wizualizację linii prądu (\textit{Stream Tracer}) w szczycie skurczu dla trzech analizowanych modeli,
+nałożone na jedną wspólną skalę prędkości (0--190~cm/s). W modelu zdrowym (\textbf{PULM\_H}) widoczny jest energiczny i równomiernie rozprowadzony przepływ. Z kolei w modelu z nadciśnieniem płucnym (\textbf{PULM\_PAH}) prędkość w poszerzonym pniu jest wyraźnie niższa (dominują chłodne odcienie), a przyspieszenie pojawia się dopiero w węższych gałęziach obwodowych. Natomiast w modelu z tetralogią Fallota (\textbf{PULM\_TOF}) uwidacznia się lokalne spiralne zawirowanie przepływu (\textit{przepływ wirowy/helikalny}) w obrębie głównego odcinka przy rozwidleniu oraz wyraźne przyspieszenia w dalszych odgałęzieniach.
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[c]{0.86\textwidth}
+        \centering
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_H_velocity_yminus.png}
+            \caption{\textbf{PULM\_H} \\(zdrowe, przód)}
+        \end{subfigure}\hfill
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_PAH_velocity_yminus.png}
+            \caption{\textbf{PULM\_PAH} \\(PAH, przód)}
+        \end{subfigure}\hfill
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_TOF_velocity_yminus.png}
+            \caption{\textbf{PULM\_TOF} \\(TOF, przód)}
+        \end{subfigure}
+
+        \vspace{0.2cm}
+
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_H_velocity_yplus.png}
+            \caption{\textbf{PULM\_H} \\(zdrowe, tył)}
+        \end{subfigure}\hfill
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_PAH_velocity_yplus.png}
+            \caption{\textbf{PULM\_PAH} \\(PAH, tył)}
+        \end{subfigure}\hfill
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_TOF_velocity_yplus.png}
+            \caption{\textbf{PULM\_TOF} \\(TOF, tył)}
+        \end{subfigure}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.11\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{PULM_SCALE_VELOCITY.png}
+        \vspace{0.1cm}
+        {\scriptsize [cm/s]}
+    \end{minipage}
+
+    \caption{\textit{Linie prądu i rozkład prędkości w szczycie skurczu w widoku przednim oraz tylnym.}}
+    \label{fig:velocity}
+\end{figure}
+\noindent\\
+Celem wizualizacji jest porównanie struktury przepływu oraz
+prędkości krwi między normą (\textbf{PULM\_H}), nadciśnieniem płucnym
+(\textbf{PULM\_PAH}) i tetralogią Fallota (\textbf{PULM\_TOF}).\\W \textit{ParaView} bazową ściankę ustawiono jako
+półprzezroczystą, następnie zastosowano filtr \textit{Stream Tracer} dla
+wektorów prędkości ze szczytu skurczu (\texttt{velocity\_04960} dla
+\textbf{PULM\_H}, \texttt{velocity\_02270} dla \textbf{PULM\_PAH} oraz
+\texttt{velocity\_02810} dla \textbf{PULM\_TOF}) oraz filtr \textit{Tube}
+dla poprawy czytelności linii. Aby porównanie było rzetelne,
+dla wszystkich modeli wymuszono wspólny zakres skali kolorów
+(\textit{Custom Data Range}: 0--190~cm/s).
+
+\subsection{Rozkład ciśnienia}
+
+Na \hyperref[fig:pressure]{\textit{rysunku\,3}} przedstawiono rozkład ciśnienia
+na powierzchni wybranych modeli tętnic płucnych w szczycie skurczu, przeliczony
+na jednostki medyczne (mmHg) na jednej wspólnej skali (10--110~mmHg).
+Zestawienie wyraźnie uwidacznia dramatycznie wyższe ciśnienie w modelu
+\textbf{PULM\_PAH} (dominująca czerwień) względem modelu zdrowego
+\textbf{PULM\_H} oraz \textbf{PULM\_TOF}, które mieszczą się w dolnej,
+niebieskiej części zakresu.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[c]{0.86\textwidth}
+        \centering
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_H_pressure_mmHg_yminus.png}
+            \caption{\textbf{PULM\_H} \\(zdrowe, przód)}
+        \end{subfigure}\hfill
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_PAH_pressure_mmHg_yminus.png}
+            \caption{\textbf{PULM\_PAH} \\(PAH, przód)}
+        \end{subfigure}\hfill
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_TOF_pressure_mmHg_yminus.png}
+            \caption{\textbf{PULM\_TOF} \\(TOF, przód)}
+        \end{subfigure}
+
+        \vspace{0.2cm}
+
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_H_pressure_mmHg_yplus.png}
+            \caption{\textbf{PULM\_H} \\(zdrowe, tył)}
+        \end{subfigure}\hfill
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_PAH_pressure_mmHg_yplus.png}
+            \caption{\textbf{PULM\_PAH} \\(PAH, tył)}
+        \end{subfigure}\hfill
+        \begin{subfigure}[b]{0.31\textwidth}
+            \includegraphics[width=\textwidth]{PULM_TOF_pressure_mmHg_yplus.png}
+            \caption{\textbf{PULM\_TOF} \\(TOF, tył)}
+        \end{subfigure}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.11\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{PULM_pressure_scale.png}
+        \vspace{0.1cm}
+        {\scriptsize [mmHg]}
+    \end{minipage}
+
+    \caption{\textit{Rozkład ciśnienia w szczycie skurczu (przeliczony na mmHg) w widoku przednim oraz tylnym.}}
+    \label{fig:pressure}
+\end{figure}
+\noindent
+Celem wizualizacji jest porównanie bezwzględnego poziomu i rozkładu ciśnienia pomiędzy modelem zdrowym (\textbf{PULM\_H}), modelem z nadciśnieniem płucnym (\textbf{PULM\_PAH}) i modelem z tetralogią Fallota (\textbf{PULM\_TOF}). W oprogramowaniu
+\textit{ParaView} ciśnienie z plików \texttt{.vtu} (zapisane pierwotnie
+w jednostkach CGS, dyn/cm\textsuperscript{2}) przeliczono na mmHg za pomocą
+filtra \textit{Calculator} (dzieląc wartości przez 1333{,}22) dla tych samych
+kroków czasowych ze szczytu skurczu co na \hyperref[fig:velocity]{\textit{rysunku\,2}}
+(\texttt{pressure\_04960}, \texttt{pressure\_02270} oraz \texttt{pressure\_02810}).
+Świadomie zachowano wspólną skalę kolorów (\textit{Custom Data Range}: 10--110~mmHg),
+ponieważ oddaje ona rzeczywistą skalę różnic między modelami -- kosztem mniej
+widocznych wewnętrznych gradientów ciśnienia w modelach \textbf{PULM\_H} i
+\textbf{PULM\_TOF}.
+
+\subsubsection{Zestawienie liczbowe ciśnienia}
+W \hyperlink{tabela2}{\textit{tabeli\,2}} zebrano dokładne wartości
+minimalne, maksymalne oraz spadek ciśnienia ($\Delta p = p_{\max} - p_{\min}$)
+odczytane dla wszystkich trzech modeli w szczycie skurczu.
+
+\vspace{0.3cm}
+\noindent
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Krok czasowy} & \textbf{Min [mmHg]} & \textbf{Max [mmHg]} & \textbf{$\Delta p$ [mmHg]} \\
+\hline
+\textbf{PULM\_H}   & \texttt{04960} & 11{,}05 & 28{,}23  & 17{,}17 \\
+\hline
+\textbf{PULM\_PAH} & \texttt{02270} & 75{,}70 & 107{,}09 & 31{,}39 \\
+\hline
+\textbf{PULM\_TOF} & \texttt{02810} & 9{,}97  & 28{,}81  & 18{,}84 \\
+\hline
+\end{tabularx}
+\begin{center}
+\textit{\hypertarget{tabela2}{Tabela 2. Minimalne i maksymalne wartości ciśnienia (oraz różnica $\Delta p = p_{\max} - p_{\min}$) w szczycie skurczu}}
+\end{center}
+\noindent
+Celem tabeli jest uzupełnienie \hyperref[fig:pressure]{\textit{rysunku\,3}} o dokładne wartości liczbowe, ponieważ na wspólnej skali kolorów (10--110~mmHg)
+różnice wewnątrz modeli \textbf{PULM\_H} oraz \textbf{PULM\_TOF} są mało widoczne.
+Wartości odczytano z zakładki \textit{Information} programu \textit{ParaView} po przeliczeniu filtrem \textit{Calculator} (podzielenie przez 1333{,}22). Zestawienie pokazuje, że maksymalne ciśnienie w \textbf{PULM\_PAH} (107{,}09~mmHg)
+jest niemal 3{,}8-krotnie wyższe niż w modelu zdrowym (28{,}23~mmHg), a nawet jego
+wartość minimalna (75{,}70~mmHg) ponad 2{,}6-krotnie przekracza maksima pozostałych
+dwóch modeli.
+
+\section{Podsumowanie}
+
+Założony cel projektu został osiągnięty: przygotowano spójne, porównawcze
+zestawienie trzech modeli tętnic płucnych z bazy \textbf{VMR} (\textbf{PULM\_H},
+\textbf{PULM\_PAH} i \textbf{PULM\_TOF}) obejmujące geometrię 3D, strukturę
+przepływu krwi (\textit{Stream Tracer} z filtrem \textit{Tube}) oraz rozkład
+ciśnienia przeliczonego na mmHg. Otrzymane wizualizacje wyraźnie i w sposób
+czytelny oddają różnice między stanem fizjologicznym
+a obiema patologiami: poszerzony pień płucny, niższe prędkości w odcinku
+centralnym i niemal 3{,}8-krotnie wyższe ciśnienie w modelu \textbf{PULM\_PAH}
+oraz mniejszą liczbę rozgałęzień i lokalne spiralne zawirowanie przepływu
+w modelu \textbf{PULM\_TOF}.
+
+Podczas eksploracji i przygotowania danych napotkano kilka istotnych trudności,
+które bezpośrednio wpłynęły na ostateczny kształt pracy:
+\begin{itemize}
+    \item \textbf{Brak gotowych wyników dla części modeli:} początkowo
+    rozważany model z zespołem Alagille'a (\texttt{0090\_H\_PULM\_ALGS}) nie
+    posiadał udostępnionych plików w zakładce \textit{Results}, dlatego został
+    zastąpiony modelem \textbf{PULM\_PAH} (\texttt{0081\_H\_PULM\_PAH}) z pełnymi
+    wynikami czasowymi 3D.
+    \item \textbf{Podział na pliki powierzchniowe i objętościowe:} uruchomienie
+    filtra \textit{Stream Tracer} na plikach \texttt{.vtp} oraz samym projekcie
+    modelu okazało się niemożliwe z powodu braku trójwymiarowego pola wektorowego
+    prędkości wewnątrz naczynia; konieczne było pobranie i wykorzystanie plików
+    objętościowych \texttt{.vtu}.
+    \item \textbf{Różna numeracja kroków i jednostki danych:} poszczególne
+    symulacje miały inne numery kroków odpowiadających szczytowi skurczu
+    (\texttt{04960}, \texttt{02270} i \texttt{02810}), a wartości ciśnienia były
+    zapisane w jednostkach CGS (dyn/cm\textsuperscript{2}), co wymagało ich
+    przeliczenia na mmHg filtrem \textit{Calculator}.
+    \item \textbf{Dobór ujęcia i wspólnej skali kolorów:} w pojedynczym widoku
+    przednim szeroki pień płucny częściowo przysłaniał rozwidlenie gałęzi,
+    dlatego każdą wizualizację uzupełniono o widok tylny. Największym
+    zaskoczeniem podczas wizualizacji ciśnienia była skala dysproporcji między
+    modelami -- na wspólnej skali (10--110~mmHg) \textbf{PULM\_H} i \textbf{PULM\_TOF}
+    wyglądają niemal jednolicie niebiesko. Zdecydowano jednak o zachowaniu
+    wspólnej skali jako bardziej uczciwej poznawczo, a wewnętrzne różnice
+    uzupełniono dokładnymi wartościami w \hyperlink{tabela2}{\textit{tabeli\,2}}.
+\end{itemize}
+
+Przygotowane wizualizacje dobrze oddają różnice między zdrowymi tętnicami a analizowanymi patologiami i pokrywają się z tym, czego można się spodziewać na podstawie ich fizjologii.
+
+\begin{thebibliography}{9}
+\bibitem{VascularModelRepository}
+N.~M.~Wilson, A.~K.~Ortiz, A.~B.~Johnson, \href{https://www.vascularmodel.com/dataset.html}{\textit{The Vascular Model Repository}}:
+\textit{A Public Resource of Medical Imaging Data and Blood Flow Simulation Results},
+Journal of Medical Devices, 7(4), 040923 (2013), doi:10.1115/1.4025983.
+
+\bibitem{ParaViewDocs}
+Kitware, Inc.,
+\href{https://docs.paraview.org/en/latest/index.html}{\textit{ParaView Documentation}}
+(User's Guide \& Reference Manual).
+
+\bibitem{VTKFormats}
+Kitware, Inc.,
+\href{https://docs.vtk.org/en/v9.5.1/design_documents/VTKFileFormats.html}{\textit{VTK File Formats}}.
+
+\bibitem{SimVascular}
+SimVascular Development Team,
+\href{https://gateway.simvascular.org/}{\textit{SimVascular Documentation}}.
+
+\bibitem{CDC_TOF}
+Centers for Disease Control and Prevention (CDC),
+\href{https://www.cdc.gov/heart-defects/about/tetralogy-of-fallot.html}{\textit{Tetralogy of Fallot | Congenital Heart Defects}}.
+
+\bibitem{LaTeXDocs}
+The LaTeX Project,
+\href{https://www.latex-project.org/help/documentation/}{\textit{LaTeX Documentation}}.
+\end{thebibliography}
+
+\end{document}
